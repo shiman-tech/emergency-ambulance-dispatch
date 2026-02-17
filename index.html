@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emergency Ambulance Dispatch Simulation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Emergency Ambulance Dispatch — Priority & Traffic Aware</h1>
+        <div class="controls">
+          <div class="control-group">
+            <label>Nodes (map_size)
+              <input id="input-map-size" type="number" min="6" max="50" value="14" />
+            </label>
+            <label>Edges per node (edge_density)
+              <input id="input-edge-density" type="number" min="1" max="8" value="3" />
+            </label>
+            <label>Ambulances
+              <input id="input-ambulances" type="number" min="1" max="30" value="6" />
+            </label>
+            <label>Hospitals
+              <input id="input-hospitals" type="number" min="1" max="10" value="3" />
+            </label>
+          </div>
+          <div class="control-group">
+            <label>k candidates
+              <input id="input-k" type="number" min="1" max="10" value="3" />
+            </label>
+            <label>α (priority weight)
+              <input id="input-alpha" type="number" min="0" max="20" step="0.5" value="5" />
+            </label>
+            <label>Dispatch interval (sec)
+              <input id="input-dispatch-interval" type="number" min="1" max="60" value="6" />
+            </label>
+            <label>Speed
+              <select id="input-speed">
+                <option value="0.5">0.5×</option>
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="4" selected>4×</option>
+                <option value="8">8×</option>
+              </select>
+            </label>
+          </div>
+          <div class="control-group buttons">
+            <button id="btn-init">Initialize</button>
+            <button id="btn-start">Start</button>
+            <button id="btn-stop">Stop</button>
+            <button id="btn-reset">Reset</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="viz">
+          <svg id="city-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+        </section>
+        <aside class="sidebar">
+          <div class="panel">
+            <h3>Active Requests</h3>
+            <ul id="requests-list" class="list"></ul>
+          </div>
+          <div class="panel">
+            <h3>Ambulances</h3>
+            <table id="ambulances-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Status</th>
+                  <th>Node</th>
+                  <th>Avail In</th>
+                  <th>Trips</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="panel logs">
+            <h3>Dispatch Log</h3>
+            <div id="logs"></div>
+          </div>
+        </aside>
+      </main>
+      <footer class="app-footer">
+        <span>DSA used: Graph (adjacency), Dijkstra, Priority Queue (Max-Heap), Greedy k-candidate</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
